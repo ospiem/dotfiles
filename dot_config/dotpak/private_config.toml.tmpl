@@ -50,13 +50,7 @@ sensitive = [
 ]
 
 [backup]
-# Where to store backups. iCloud Drive on personal machines; a plain local
-# directory elsewhere, since corporate policy may block iCloud entirely.
-{{- if eq .profile "personal" }}
 backup_dir = "{{ .chezmoi.homeDir }}/Library/Mobile Documents/com~apple~CloudDocs/backups/dotfiles"
-{{- else }}
-backup_dir = "{{ .chezmoi.homeDir }}/backups/dotfiles"
-{{- end }}
 
 # Number of backups to keep
 max_backups = 14
@@ -109,11 +103,6 @@ patterns = [
     # Zsh compiled
     "*.zwc",
 ]
-
-# Named profiles
-# Use with: dotpak backup --profile work
-# [profile.work]
-# extra_items = [".config/slack"]
 
 # Hostname-specific settings (applied automatically)
 # [host.my-macbook]

@@ -22,11 +22,7 @@
 : "${HOMEBREW_PREFIX:=/opt/homebrew}"
 export HOMEBREW_NO_ANALYTICS=1      # don't send install/usage telemetry
 export HOMEBREW_NO_ENV_HINTS=1      # suppress the "hint: ..." noise after every command
-# Default manifest for `brew bundle` and `brew bundle dump`. chezmoi creates it
-# once and then leaves it alone, so this copy can be trimmed per machine where
-# policy forbids a package. Nothing installs packages automatically — run
-# `brew bundle` yourself, and `brew bundle --file=~/.config/homebrew/Brewfile.personal`
-# for the personal extras.
+# Use the chezmoi-managed manifest for Homebrew Bundle.
 export HOMEBREW_BUNDLE_FILE="$HOME/.config/homebrew/Brewfile"
 
 # ── PATH ──────────────────────────────────────────────────────────────────────
@@ -285,14 +281,11 @@ export GOSUMDB='sum.golang.org'
 # command. Sourced after compinit on purpose — that is what fills $_comps.
 source ~/.zsh/k8s-aliases.zsh
 
-# Package manifest helpers: bic (add to core), bip (add to personal, encrypted),
-# baudit (reconcile installed packages against both manifests).
+# Package manifest helpers: bic installs and records packages, baudit checks them.
 source ~/.zsh/brew.zsh
 
 # ── Aliases ───────────────────────────────────────────────────────────────────
-# Each group is guarded on the binary it wraps: a machine is free to trim
-# packages out of its Brewfile, and an alias for a tool that is not installed
-# only turns into a confusing error later. Two are deliberately unguarded:
+# Each group is guarded on the binary it wraps. Two are deliberately unguarded:
 # `grep` is POSIX, and `brewdump` needs Homebrew, which the whole file already
 # assumes ($HOMEBREW_PREFIX above is used bare) — a guard there would only
 # suggest the config survives without it.
@@ -414,8 +407,7 @@ eval "$(zoxide init zsh)"
 # Must come after fzf so that it wins the Ctrl+R binding.
 # Ctrl+R → fuzzy history search with dir / exit code / duration context.
 # Press Ctrl+R again inside the UI to cycle: global → directory → session.
-# Guarded: atuin ships in Brewfile.personal, so on a work machine Ctrl+R stays
-# the plain zsh history search instead of erroring on every shell start.
+# Keep the default history search until atuin is installed.
 (( $+commands[atuin] )) && eval "$(atuin init zsh --disable-up-arrow)"
 
 # ── GPG ───────────────────────────────────────────────────────────────────────
@@ -453,8 +445,7 @@ fi
 # ── Prompt ────────────────────────────────────────────────────────────────────
 # Starship initialises last: it hooks precmd/preexec, and every tool that also
 # uses those hooks (zoxide, atuin, kitty shell integration) must load before it.
-# Guarded anyway: a machine that trimmed starship out of its Brewfile falls back
-# to the default zsh prompt rather than erroring on every shell start.
+# Keep the default prompt until Starship is installed.
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
 # ── Theme ─────────────────────────────────────────────────────────────────────

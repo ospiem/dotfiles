@@ -9,11 +9,7 @@ items = []
 sensitive = [".claude"]
 
 [backup]
-{{- if eq .profile "personal" }}
 backup_dir = "{{ .chezmoi.homeDir }}/Library/Mobile Documents/com~apple~CloudDocs/backups/claude-code"
-{{- else }}
-backup_dir = "{{ .chezmoi.homeDir }}/backups/claude-code"
-{{- end }}
 max_backups = 7
 encryption = "age"
 age_recipients = "~/.config/age/cron-recipient.txt"

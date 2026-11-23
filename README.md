@@ -1,7 +1,6 @@
 # dotfiles
 
-[chezmoi](https://www.chezmoi.io) source directory for macOS, with `personal`
-and `work` profiles.
+[chezmoi](https://www.chezmoi.io) source directory for macOS.
 
 ## Bootstrap
 
@@ -32,8 +31,7 @@ machine encrypts to the same keys and can recover the cron key.
 Homebrew packages are a separate, deliberate step:
 
 ```bash
-brew bundle                                               # core
-brew bundle --file=~/.config/homebrew/Brewfile.personal   # personal only
+brew bundle --file=~/.config/homebrew/Brewfile
 ```
 
 ## Daily usage
@@ -49,11 +47,9 @@ chezmoi re-add             # pull local edits back (skips templates)
 
 - Machine-specific settings go to `~/.zshrc.local` / `~/.gitconfig.local`,
   sourced last. `dot_zshrc` is not a template — it contains literal `{{ }}`.
-- `~/.config/homebrew/Brewfile` is a `create_` file: written once, then owned by
-  the machine. Changes here don't reach a machine that already has it, and
-  `re-add` won't pick up local edits — use `chezmoi edit`.
-- `Brewfile.personal` is age-encrypted; `apply`, `diff` and `status` all want
-  the key. `-x encrypted` skips it.
+- `chezmoi apply` updates `~/.config/homebrew/Brewfile` and removes the old
+  `Brewfile.personal`. Use `bic [--cask] <name>` to install and record a package,
+  and `baudit` to compare the installed packages with the Brewfile.
 - Signing keys are per-machine: create a new one and add it to
   `~/.config/git/allowed_signers`.
 
