@@ -17,3 +17,8 @@ export PATH="$PATH:$HOME/.local/bin"
 _toolbox="$HOME/Library/Application Support/JetBrains/Toolbox/scripts"
 [ -d "$_toolbox" ] && export PATH="$PATH:$_toolbox"
 unset _toolbox
+
+
+# Added by Toolbox App
+export PATH="$PATH:/Users/ospiem/Library/Application Support/JetBrains/Toolbox/scripts"
+
