@@ -1,6 +1,5 @@
 # Homebrew packages and Mac App Store apps.
 
-# Third-party Homebrew repository for AeroSpace
 tap "nikitabobko/tap"
 
 # ── Shell and terminal stack ─────────────────────────────────────────────────
@@ -31,15 +30,12 @@ brew "gnu-sed"
 brew "grep"
 # Cross-shell prompt for astronauts (.zshrc still guards the init)
 brew "starship"
-# Search shell history with command context
 brew "atuin"
 
 # ── Terminal emulator and fonts (kitty.conf depends on the Nerd Font) ────────
 # GPU-based terminal emulator
 cask "kitty"
-# JetBrains Mono with Nerd Font icons and glyphs
 cask "font-jetbrains-mono-nerd-font"
-# Standalone Nerd Font glyphs for font fallback
 cask "font-symbols-only-nerd-font"
 
 # ── yazi preview backends ────────────────────────────────────────────────────
@@ -64,7 +60,6 @@ brew "chezmoi"
 # Distributed revision control system (newer than the Xcode CLT build, and the
 # one `git config --global` in .gitconfig is written for)
 brew "git"
-# GitHub command-line client for pull requests, issues, and releases
 brew "gh"
 # Syntax-highlighting pager for git and diff output (.gitconfig sets it as pager)
 brew "git-delta"
@@ -79,15 +74,14 @@ brew "neovim"
 brew "tree-sitter-cli"
 
 # ── Languages and build tools ────────────────────────────────────────────────
-# Go compiler and toolchain used to install the tools in go-packages.txt
+# Open source programming language to build simple/reliable/efficient software
+# (go-packages.txt is installed on every profile, so this belongs in the core)
 brew "go"
-# Run multiple Go linters from one command
 brew "golangci-lint"
 # Utility for directing compilation
 brew "make"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
-# Manage Python packages, projects, and virtual environments
 brew "uv"
 # JavaScript package manager
 brew "yarn"
@@ -135,7 +129,9 @@ brew "tre-command"
 # ── Encryption ───────────────────────────────────────────────────────────────
 # Simple, modern, secure file encryption (used by dotpak backups)
 brew "age"
-# Lets age use YubiKey PIV identities to decrypt backups and sealed keys
+# Plugin for encrypting files with age and PIV tokens such as YubiKeys.
+# Required by the [age] block in ~/.config/chezmoi/chezmoi.toml, which is
+# rendered on every profile — without it `chezmoi apply` cannot decrypt at all.
 brew "age-plugin-yubikey"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
@@ -143,9 +139,7 @@ brew "gnupg"
 brew "pinentry"
 # Pinentry for GPG on Mac
 brew "pinentry-mac"
-# Configure and manage YubiKeys from the command line
 brew "ykman"
-# Access the Bitwarden vault from the command line
 brew "bitwarden-cli"
 # Store SSH keys in the Secure Enclave; .zshrc points SSH_AUTH_SOCK at its
 # socket and unsets it when the agent is not running
@@ -160,31 +154,19 @@ cask "meetingbar"
 cask "boop"
 # Plain-text editor for web pages, program source codes and more
 cask "coteditor"
-# Move and resize windows with keyboard shortcuts
 cask "rectangle"
-# Keyboard-driven tiling window manager for macOS
 cask "nikitabobko/tap/aerospace", trusted: true
-# Mozilla web browser
 cask "firefox"
-# macOS media player based on mpv
 cask "iina"
-# RSS and Atom feed reader
 cask "netnewswire"
-# Create and extract compressed archives
 cask "keka"
-# Capture, annotate, and measure screenshots
 cask "shottr"
-# Record and livestream video
 cask "obs"
-# BitTorrent client
 cask "transmission"
 
 # ── AI tools ────────────────────────────────────────────────────────────────
-# Run large language models locally
 brew "ollama"
-# Local speech-to-text inference using Whisper models
 brew "whisper.cpp"
-# OpenAI coding agent for the terminal
 cask "codex"
 
 # ── Containers and Kubernetes ────────────────────────────────────────────────
@@ -208,7 +190,8 @@ brew "lima-additional-guestagents"
 # ── Kubernetes and work tooling ──────────────────────────────────────────────
 # Kubernetes command-line tool (provides kubectl)
 brew "kubernetes-cli"
-# Switch Kubernetes contexts and namespaces with kubectx and kubens
+# Tool that can switch between kubectl contexts easily and create aliases
+# (also provides kubens; .zshrc aliases both as kctx / kns)
 brew "kubectx"
 # OpenID Connect authentication plugin for kubectl (`kubectl oidc-login`)
 brew "kubelogin"
@@ -222,37 +205,20 @@ brew "helm"
 brew "mark"
 
 # ── Mac App Store ───────────────────────────────────────────────────────────
-# Install and manage Mac App Store apps from the command line
 brew "mas"
-# VPN client for AmneziaWG tunnels
 mas "AmneziaWG", id: 6478942365
-# Markdown notes with tag-based organization
 mas "Bear", id: 1091189122
-# Password manager for the Bitwarden vault
 mas "Bitwarden", id: 1352778147
-# Apple developer news and WWDC session videos
 mas "Developer", id: 640199958
-# Record and transcribe audio
 mas "Just Press Record", id: 1033342465
-# Safari extension for Kagi Search
 mas "Kagi for Safari", id: 1622835804
-# Apple spreadsheet editor
 # mas "Numbers", id: 409203825
-# Apple word processor and page layout editor
 # mas "Pages", id: 409201541
-# Save pages from Safari to Readwise Reader
 mas "Save to Reader", id: 1640236961
-# Team messaging and collaboration
 # mas "Slack", id: 803453959
-# Switch to recently used Safari tabs
 mas "TabBack", id: 1660506599
-# Telegram messaging client
 mas "Telegram", id: 747648890
-# Task and project manager
 mas "Things", id: 904280696
-# Replace the YouTube player in Safari with a native video element
 # mas "Vinegar", id: 1591303229
-# Apple IDE for building and debugging apps
 mas "Xcode", id: 497799835
-# Manage YubiKey accounts and generate one-time codes
 # mas "Yubico Authenticator", id: 1497506650
